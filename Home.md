@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Strength Balance Calculator</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <script src="//code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script src="script.js"></script>
+
+
+<script>
+var dlWeight;
+var selectedLift;
+var benchToDeadliftRatio = 1.79;
+var backSquatToDeadliftRatio = 1.4;
+var frontSquatToDeadliftRatio = 2;
+var dumbellCurlToDeadliftRatio = 3.33;
+
+var ratiosToDeadlift =
+{
+    "dl": 1,
+    "bs": .714,
+    "bp": .556,
+    "fs": .5,
+    "hangClean": .45,
+    "dbbench": .43,
+    "ppress": .4,
+    "dbohp": .325,
+    "hammerCurl": .315,
+    "dbc": .33,
+    "bulgarianSq": .275,
+    "lunge": .25,
+    "ezbSC": .24,
+    "dbSkullCrush": .22,
+    "calfRaise": .2,
+    "slrdl": .13
+}
+
+
+function getDeadliftWeight(lift, numericalWeight)
+{
+    switch (lift)
+    {
+        case "dl":
+            dlWeight = numericalWeight;
+            break;
+        case "bs":
+            dlWeight = numericalWeight * backSquatToDeadliftRatio;
+            break;
+        case "bp":
+            dlWeight = numericalWeight * benchToDeadliftRatio;
+            break;
+        case "fs":
+            dlWeight = numericalWeight * frontSquatToDeadliftRatio;
+            break;
+        case "dbc":
+            dlWeight = numericalWeight * dumbellCurlToDeadliftRatio;
+            break;
+        default:
+            dlWeight = 0;
+            break;
+    }
+
+}
+function calculateWeights(lift, weight)
+{
+    selectedLift = lift;
+    var numericalWeight = parseFloat(weight);
+    getDeadliftWeight(lift, numericalWeight);
+
+    fillFields();
+}
+
+function fillFields()
+{
+    for (var key in ratiosToDeadlift)
+    {
+        if (key != selectedLift)
+        {
+
+            var weight = (dlWeight * ratiosToDeadlift[key]).toFixed(2);
+            if (isNaN(weight))
+            {
+                weight = "";
+            }
+            var item = $("#" + key);
+            if (item.is("label"))
+            {
+                item.text(weight);
+            }
+            else
+            {
+                item.val(weight);
+            }
+        }
+    }
+}
+
+
+
+</script>
+</head>
+<body>
+
+
+<table>
+    <thead>
+    <td>Lift:</td>
+    <td>Weight:</td>
+    </thead>
+    <tbody>
+    <div id="wrapper">
+        <tr>
+            <td>Deadlift</td>
+            <td><input type="number" oninput="calculateWeights(this.id, this.value)" class="input" id="dl"/></td>
+        </tr>
+        <tr>
+            <td>Back squat:</td>
+            <td><input type="number" oninput="calculateWeights(this.id, this.value)" class="input" id="bs"/></td>
+        </tr>
+        <tr>
+            <td> Bench press and pull-up</td>
+            <td><input type="number" oninput="calculateWeights(this.id, this.value)" class="input" id="bp"/></td>
+        </tr>
+        <tr>
+            <td> Front squat and close-grip bench press</td>
+            <td><input type="number" oninput="calculateWeights(this.id, this.value)" class="input" id="fs"/></td>
+        </tr>
+        <tr>
+            <td>Dumbbell curl, barbell curl, and dumbbell overhead triceps extension</td>
+
+            <td><input type="number" oninput="calculateWeights(this.id, this.value)" class="input" id="dbc"/></td>
+        </tr>
+    </div>
+    <tr>
+        <td> Hang clean</td>
+        <td><label id="hangClean"></label></td>
+    </tr>
+    <tr>
+        <td> Dumbbell bench press and one-arm row</td>
+        <td><label id="dbbench"></label></td>
+    </tr>
+    <tr>
+        <td> Push press, jerk, and dumbbell incline bench press</td>
+        <td><label id="ppress"></label></td>
+    </tr>
+    <tr>
+        <td> Dumbbell overhead press</td>
+        <td><label id="dbohp"></label></td>
+    </tr>
+    <tr>
+        <td> Hammer curl</td>
+        <td><label id="hammerCurl"></label></td>
+    </tr>
+    <tr>
+        <td>Dumbbell skull crusher, preacher curl, and concentration curl (two dumbbell total)</td>
+        <td><label id="dbSkullCrush"></label></td>
+    </tr>
+    <tr>
+        <td> Bulgarian squat (weighted)</td>
+        <td><label id="bulgarianSq"></label></td>
+    </tr>
+    <tr>
+        <td> Lunge, split squat, and press-down</td>
+        <td><label id="lunge"></label></td>
+    </tr>
+    <tr>
+        <td> E-Z bar skull crusher</td>
+        <td><label id="ezbSC"></label></td>
+    </tr>
+
+    <tr>
+        <td> Seated calf raise and pec fly: (two dumbbell total)</td>
+        <td><label id="calfRaise"></label></td>
+    </tr>
+    <tr>
+        <td> Single-leg Romanian deadlift and standing calf raise: (one dumbbell)</td>
+        <td><label id="slrdl"></label></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
